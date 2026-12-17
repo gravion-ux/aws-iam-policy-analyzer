@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python -m unittest -v
+      - name: Smoke-test the analyzer on the safe sample
+        run: python iam_analyzer.py samples/safe_readonly.json
+      - name: Verify dangerous samples are flagged (exit code 1)
+        run: |
+          set +e
+          python iam_analyzer.py samples/admin_wildcard.json samples/privesc_passrole.json samples/s3_public_bucket.json samples/assume_role_chain.json
+          test $? -eq 1

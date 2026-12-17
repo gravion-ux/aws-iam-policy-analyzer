@@ -1,0 +1,33 @@
+{
+    "Statement": [
+        {
+            "Action": [
+                "s3:GetObject",
+                "s3:ListBucket"
+            ],
+            "Condition": {
+                "Bool": {
+                    "aws:MultiFactorAuthPresent": "true"
+                }
+            },
+            "Effect": "Allow",
+            "Resource": [
+                "arn:aws:s3:::example-reports-bucket",
+                "arn:aws:s3:::example-reports-bucket/reports/*"
+            ],
+            "Sid": "ReadOneBucketPrefix"
+        },
+        {
+            "Action": [
+                "ec2:DescribeInstances",
+                "ec2:DescribeVolumes",
+                "cloudwatch:GetMetricData",
+                "logs:DescribeLogGroups"
+            ],
+            "Effect": "Allow",
+            "Resource": "*",
+            "Sid": "DescribeOnly"
+        }
+    ],
+    "Version": "2012-10-17"
+}

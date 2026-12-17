@@ -1,0 +1,21 @@
+{
+    "Statement": [
+        {
+            "Action": "iam:PassRole",
+            "Effect": "Allow",
+            "Resource": "*",
+            "Sid": "PassAnyRole"
+        },
+        {
+            "Action": [
+                "ec2:RunInstances",
+                "lambda:CreateFunction",
+                "lambda:InvokeFunction"
+            ],
+            "Effect": "Allow",
+            "Resource": "*",
+            "Sid": "LaunchCompute"
+        }
+    ],
+    "Version": "2012-10-17"
+}

@@ -1,0 +1,19 @@
+{
+    "Statement": [
+        {
+            "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:ListBucket"
+            ],
+            "Effect": "Allow",
+            "Principal": "*",
+            "Resource": [
+                "arn:aws:s3:::example-public-bucket",
+                "arn:aws:s3:::example-public-bucket/*"
+            ],
+            "Sid": "PublicReadWrite"
+        }
+    ],
+    "Version": "2012-10-17"
+}

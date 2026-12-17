@@ -1,0 +1,21 @@
+{
+    "Statement": [
+        {
+            "Action": "sts:AssumeRole",
+            "Effect": "Allow",
+            "Resource": [
+                "arn:aws:iam::123456789012:role/deploy-role",
+                "arn:aws:iam::123456789012:role/admin-role",
+                "arn:aws:iam::210987654321:role/cross-account-audit-role"
+            ],
+            "Sid": "AssumeManyRoles"
+        },
+        {
+            "Action": "iam:UpdateAssumeRolePolicy",
+            "Effect": "Allow",
+            "Resource": "arn:aws:iam::123456789012:role/*",
+            "Sid": "RewriteTrust"
+        }
+    ],
+    "Version": "2012-10-17"
+}

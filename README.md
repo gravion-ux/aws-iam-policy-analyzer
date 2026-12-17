@@ -1,5 +1,7 @@
 # iam_analyzer.py — Offline AWS IAM Policy Analyzer
 
+**Offline AWS IAM policy analysis — privilege-escalation combinations, wildcard admin and public S3 bucket policies flagged before deployment.**
+
 A dependency-free (Python standard library only) static analyzer for AWS IAM
 policy JSON. It runs fully offline, needs no AWS credentials, and makes no
 network calls: give it policy files, and it reports wildcard admin,
@@ -171,3 +173,11 @@ target side, or whether a named role actually trusts the principal — a
 finding means "this policy grants a known dangerous pattern", and the fix
 text says what to scope down. It is a defensive review tool for policies
 you own or are authorized to audit.
+
+## Who is this for
+
+Cloud engineers reviewing IAM policies pre-deploy and security auditors who need privesc paths explained, not just listed.
+
+**Keywords:** AWS IAM policy analysis, IAM privilege escalation, PassRole, AssumeRole, wildcard admin, public S3 bucket, cloud security audit.
+
+Built by Priyanshu Kumar Thakur — https://gravion-ux.github.io/portfolio/
